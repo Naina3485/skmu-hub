@@ -1,0 +1,2825 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKMU STUDENT HUB</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<style>
+:root {
+  --navy: #0b2240;
+  --blue: #1d4ed8;
+  --blue-soft: #eff6ff;
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --gold: #b45309;
+  --gold-bg: #fef3c7;
+  --green: #15803d;
+  --green-bg: #dcfce7;
+  --red: #b91c1c;
+  --red-bg: #fee2e2;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 84px;
+}
+
+.top-header {
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  color: #fff;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.header-title-wrap {
+  flex: 1;
+  text-align: center;
+}
+
+.header-title-wrap h1 { font-size: 20px; }
+.header-title-wrap p { margin-top: 4px; font-size: 11px; opacity: 0.92; }
+
+.bell-btn {
+  position: relative;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  font-size: 19px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bell-badge {
+  position: absolute;
+  top: -4px;
+  right: -3px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--navy);
+}
+
+.bell-badge.show {
+  display: flex;
+}
+
+.navbar {
+  background: var(--navy);
+  padding: 10px 12px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar::-webkit-scrollbar { display: none; }
+
+.nav-btn {
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-btn.active {
+  background: #fff;
+  color: var(--navy);
+}
+
+.auth-strip { padding: 14px 16px 0; }
+
+.login-btn {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--card);
+  color: var(--navy);
+}
+
+.logout-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--red-bg);
+  color: var(--red);
+  margin-top: 16px;
+}
+
+.hero {
+  margin: 14px 16px;
+  padding: 22px 18px;
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  color: #fff;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(15, 41, 77, 0.16);
+}
+
+.hero h2 { font-size: 21px; margin-bottom: 8px; }
+.hero p { font-size: 13px; line-height: 1.6; opacity: 0.95; }
+
+.hero span {
+  display: inline-block;
+  margin-top: 12px;
+  background: #fff;
+  color: var(--navy);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.section { padding: 8px 16px; }
+.section h2 { font-size: 18px; margin-bottom: 12px; color: var(--navy); }
+
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.feature {
+  background: var(--card);
+  padding: 16px 14px;
+  border-radius: 14px;
+  color: var(--text);
+  border: 1px solid var(--border);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(15,23,42,0.04);
+}
+
+.feature .emoji { font-size: 24px; }
+.feature h3 { font-size: 14px; margin-top: 8px; color: var(--navy); }
+.feature p { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+.premium-banner {
+  margin: 18px 16px;
+  padding: 20px;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1.5px solid #f59e0b;
+}
+
+.premium-banner h2 { color: var(--gold); margin-bottom: 8px; font-size: 18px; }
+.premium-banner p { font-size: 13px; line-height: 1.6; color: #334155; }
+
+.page-view { display: none; }
+.page-view.active-view { display: block; }
+
+.card-box {
+  margin: 14px 16px;
+  padding: 18px;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 14px rgba(15,23,42,0.05);
+}
+
+.card-box h2 { font-size: 18px; color: var(--navy); margin-bottom: 8px; }
+.card-box h3 {
+  font-size: 15px;
+  color: var(--navy);
+  margin: 16px 0 8px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+.card-box p { font-size: 13px; color: #475569; line-height: 1.55; margin-bottom: 8px; }
+
+.back-btn {
+  background: var(--blue-soft);
+  color: var(--navy);
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 10px 0 14px;
+}
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.input-field {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  font-size: 13px;
+  color: var(--text);
+}
+
+textarea.input-field {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.item-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+  background: #f8fafc;
+}
+
+.item-card.unread-notif {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+}
+
+.item-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.item-title { font-size: 14px; font-weight: 700; color: var(--navy); }
+
+.tag-free {
+  background: var(--green-bg);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.tag-premium {
+  background: var(--gold-bg);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.tag-right {
+  background: var(--green-bg);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.tag-wrong {
+  background: var(--red-bg);
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--blue-soft);
+  color: var(--navy);
+}
+
+.premium-badge {
+  background: var(--gold-bg);
+  color: var(--gold);
+}
+
+.item-meta { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+
+.action-btn {
+  width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 10px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.action-btn.locked-btn { background: var(--gold); }
+.action-btn.secondary-btn { background: #0f766e; }
+.action-btn.danger-btn { background: var(--red); }
+.action-btn.small-btn { padding: 7px 10px; font-size: 12px; width: auto; }
+
+.option-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  margin-top: 7px;
+  border-radius: 9px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.option-btn.selected {
+  background: #dbeafe;
+  border-color: var(--blue);
+  font-weight: 700;
+}
+
+.profile-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #f8fafc;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.avatar-img {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--navy);
+  background: #e2e8f0;
+  flex-shrink: 0;
+}
+
+.lb-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--navy);
+  flex-shrink: 0;
+}
+
+.toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8fafc;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  margin: 10px 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 10px 0 14px;
+}
+
+.stat-box {
+  background: var(--blue-soft);
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.stat-box small { color: var(--muted); font-size: 11px; display: block; }
+.stat-box strong { color: var(--navy); font-size: 18px; margin-top: 4px; display: block; }
+
+.leaderboard-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.lb-left { display: flex; align-items: center; gap: 10px; }
+
+.info-box {
+  background: var(--blue-soft);
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: var(--navy);
+  line-height: 1.6;
+}
+
+.warn-box {
+  background: var(--red-bg);
+  border: 1px solid #fca5a5;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: var(--red);
+  line-height: 1.55;
+}
+
+/* Floating Telegram Support Button */
+.tg-float-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  background: #0284c7;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(2, 132, 199, 0.38);
+  cursor: pointer;
+  z-index: 250;
+}
+
+/* Center Popup Modal */
+.popup-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.58);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 999;
+}
+
+.popup-backdrop.show { display: flex; }
+
+.popup-card {
+  width: 100%;
+  max-width: 360px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 22px 18px;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+  animation: popIn 0.18s ease-out;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.popup-card h3 { font-size: 17px; color: var(--navy); margin-bottom: 8px; }
+.popup-card p { font-size: 13px; color: #334155; line-height: 1.55; margin-bottom: 16px; }
+
+/* In-App PDF & Document Viewer Modal */
+.viewer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.9);
+  display: none;
+  flex-direction: column;
+  z-index: 950;
+  padding: 10px;
+}
+
+.viewer-backdrop.show { display: flex; }
+
+.viewer-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: var(--navy);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 12px 12px 0 0;
+}
+
+.viewer-content-wrap {
+  position: relative;
+  flex: 1;
+  background: #334155;
+  border-radius: 0 0 12px 12px;
+  overflow-y: auto;
+  padding: 12px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.viewer-content-wrap canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto 12px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.viewer-content-wrap iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 75vh;
+  border: none;
+  background: #fff;
+  border-radius: 6px;
+}
+
+footer {
+  background: var(--navy);
+  color: #fff;
+  text-align: center;
+  padding: 20px 14px;
+  font-size: 12px;
+  margin-top: 24px;
+  border-radius: 18px 18px 0 0;
+}
+</style>
+</head>
+
+<body>
+
+<header class="top-header">
+  <div style="width:44px;flex-shrink:0;"></div>
+  <div class="header-title-wrap">
+    <h1>🎓 SKMU STUDENT HUB</h1>
+    <p>Session 2026–2030 | Hindi Medium Students</p>
+  </div>
+  <button type="button" id="bellBtn" class="bell-btn" title="Notifications">
+    🔔
+    <span id="bellBadge" class="bell-badge">0</span>
+  </button>
+</header>
+
+<nav class="navbar">
+  <button class="nav-btn active" data-target="homeView">🏠 Home</button>
+  <button class="nav-btn" data-target="noticeView" data-protected="true">📢 Notice Board</button>
+  <button class="nav-btn" data-target="notesView" data-protected="true">📖 Notes</button>
+  <button class="nav-btn" data-target="pyqView" data-protected="true">📄 PYQ</button>
+  <button class="nav-btn" data-target="quizView" data-protected="true">🧠 Mock Quiz</button>
+  <button class="nav-btn" data-target="communityView" data-protected="true">💬 Student Chat</button>
+  <button class="nav-btn" data-target="leaderboardView" data-protected="true">🏆 Leaderboard</button>
+  <button class="nav-btn" id="premiumNavBtn" data-target="premiumView" data-protected="true">⭐ Premium</button>
+  <button class="nav-btn" data-target="profileView" data-protected="true">👤 Profile</button>
+  <button class="nav-btn" data-target="supportView">🆘 Issue / Support</button>
+  <button class="nav-btn" id="adminNavBtn" data-target="adminView" data-admin="true" style="display:none;">🛠️ Admin</button>
+</nav>
+
+<div class="auth-strip" id="loginStrip">
+  <button id="loginBtn" class="login-btn">🌐 Continue with Google</button>
+</div>
+
+<!-- ==================== 1. HOME VIEW ==================== -->
+<div id="homeView" class="page-view active-view">
+  <div class="hero">
+    <h2>Welcome, Students! 👋</h2>
+    <p>अब अपनी पढ़ाई को बनाओ आसान। Notice Board, Notes, PYQ, Mock Quiz और Student Help सब कुछ एक ही जगह।</p>
+    <span>SESSION 2026–2030</span>
+  </div>
+
+  <div class="section">
+    <h2>📚 Study Resources</h2>
+    <div class="features">
+      <button class="feature" data-target="notesView">
+        <div class="emoji">📖</div>
+        <h3>Study Notes</h3>
+        <p>सभी विषयों के Notes</p>
+      </button>
+
+      <button class="feature" data-target="pyqView">
+        <div class="emoji">📄</div>
+        <h3>Previous Papers</h3>
+        <p>पुराने प्रश्नपत्र</p>
+      </button>
+
+      <button class="feature" data-target="noticeView">
+        <div class="emoji">📢</div>
+        <h3>Notice Board</h3>
+        <p>ताज़ा अपडेट (7 दिन तक)</p>
+      </button>
+
+      <button class="feature" data-target="communityView">
+        <div class="emoji">💬</div>
+        <h3>Student Chat</h3>
+        <p>सार्वजनिक मदद व चर्चा</p>
+      </button>
+
+      <button class="feature" data-target="quizView">
+        <div class="emoji">🧠</div>
+        <h3>Mock Quiz</h3>
+        <p>प्रैक्टिस टेस्ट व उत्तर जांच</p>
+      </button>
+
+      <button class="feature" data-target="leaderboardView">
+        <div class="emoji">🏆</div>
+        <h3>Leaderboard</h3>
+        <p>Accuracy % व पढ़ाई रैंकिंग</p>
+      </button>
+    </div>
+  </div>
+
+  <div class="premium-banner" id="homePremiumBanner">
+    <h2>⭐ Premium Membership (30 Days)</h2>
+    <p>Ad-Free अनुभव और सभी Premium Notes 30 दिनों तक पाएं। 30 दिन बाद रिन्यूअल आवश्यक होगा।</p>
+    <h2 style="margin-top:8px;">₹50 / 30 Days</h2>
+    <button id="premiumBtn" class="action-btn locked-btn">Get Premium</button>
+  </div>
+</div>
+
+<!-- ==================== NOTIFICATION CENTER VIEW ==================== -->
+<div id="notificationsView" class="page-view">
+  <div class="card-box">
+    <button class="back-btn" data-target="homeView">← Home पर वापस जाएं</button>
+    <h2>🔔 Notifications</h2>
+    <p>नए Notes, Premium अपडेट या महत्वपूर्ण सूचनाओं का विवरण यहाँ देखें। किसी भी सूचना पर टैप करते ही वह Read होगी और Red Badge संख्या घटेगी।</p>
+    <div id="notificationsListContainer"></div>
+  </div>
+</div>
+
+<!-- ==================== NOTICE BOARD VIEW (7 DAYS AUTO-REMOVE) ==================== -->
+<div id="noticeView" class="page-view">
+  <div class="card-box">
+    <button class="back-btn" data-target="homeView">← Home पर वापस जाएं</button>
+    <h2>📢 Notice Board (Latest Updates)</h2>
+    <p>यहाँ सभी विद्यार्थियों के लिए ताज़ा सूचनाएं दिखती हैं। प्रत्येक Notice <strong>7 दिनों</strong> बाद अपने-आप हट जाता है।</p>
+    <div id="noticeListContainer"></div>
+  </div>
+</div>
+
+<!-- ==================== 2. NOTES VIEW ==================== -->
+<div id="notesView" class="page-view">
+  <div class="card-box">
+    <button class="back-btn" data-target="homeView">← Home पर वापस जाएं</button>
+    <h2>📖 Study Notes (Session 2026–2030)</h2>
+    <p>Course, Semester और Subject चुनकर Notes वेबसाइट के अंदर ही पढ़ें:</p>
+
+    <div class="filter-group">
+      <select id="noteCourseFilter" class="input-field">
+        <option value="ALL">सभी कोर्स (All Courses)</option>
+        <option value="BA">BA (Arts)</option>
+        <option value="BSc">B.Sc (Science)</option>
+        <option value="BCom">B.Com (Commerce)</option>
+      </select>
+
+      <select id="noteSemFilter" class="input-field">
+        <option value="ALL">सभी सेमेस्टर (All Semesters)</option>
+        <option value="Sem-1">Semester 1</option>
+        <option value="Sem-2">Semester 2</option>
+        <option value="Sem-3">Semester 3</option>
+        <option value="Sem-4">Semester 4</option>
+      </select>
+
+      <select id="noteSubjectFilter" class="input-field">
+        <option value="ALL">सभी विषय (All Subjects)</option>
+        <option value="History">History (इतिहास)</option>
+        <option value="Political Science">Political Science (राजनीति विज्ञान)</option>
+        <option value="Hindi">Hindi (हिन्दी)</option>
+        <option value="Physics">Physics (भौतिकी)</option>
+        <option value="Accountancy">Accountancy (लेखांकन)</option>
+      </select>
+    </div>
+
+    <div id="notesListContainer"></div>
+  </div>
+</div>
+
+<!-- ==================== 3. PYQ VIEW ==================== -->
+<div id="pyqView" class="page-view">
+  <div class="card-box">
+    <button class="back-btn" data-target="homeView">← Home पर वापस जाएं</button>
+    <h2>📄 Previous Year Question Papers (PYQ)</h2>
+    <p>Semester, Subject या Year के हिसाब से Question Paper वेबसाइट के अंदर ही देखें:</p>
+
+    <div class="filter-group">
+      <input type="text" id="pyqSearchInput" class="input-field" placeholder="🔍 Paper या Year खोजें...">
+      <select id="pyqSemFilter" class="input-field">
+        <option value="ALL">सभी सेमेस्टर (All Semesters)</option>
+        <option value="Sem-1">Semester 1</option>
+        <option value="Sem-2">Semester 2</option>
+        <option value="Sem-3">Semester 3</option>
+        <option value="Sem-4">Semester 4</option>
+      </select>
+      <select id="pyqSubjectFilter" class="input-field">
+        <option value="ALL">सभी विषय (All Subjects)</option>
+        <option value="History">History (इतिहास)</option>
+        <option value="Political Science">Political Science (राजनीति विज्ञान)</option>
+        <option value="Hindi">Hindi (हिन्दी)</option>
+        <option value="Physics">Physics (भौतिकी)</option>
+        <option value="Accountancy">Accountancy (लेखांकन)</option>
+      </select>
+    </div>
+
+    <div id="pyqListContainer"></div>
+  </div>
+</div>
+
+<!-- ==================== 4. MOCK QUIZ VIEW ==================== -->
+<div id="quizView" class="page-view">
+  <div class="card-box">
+    <button class="back-btn" data-target="homeView">← Home पर वापस जाएं</button>
+    <h2>🧠 Mock Quiz & Practice Test</h2>
+    <p>सही उत्तर: <strong>+1 Point</strong> | गलत उत्तर: <strong>-1 Point</strong>। सबमिट करने के बाद हर प्रश्न का सही/गलत उत्तर नीचे दिखेगा और हल किया हुआ Quiz दोबारा नहीं दिखेगा।</p>
+
+    <div id="quizQuestionsContainer"></div>
+    <button id="submitQuizBtn" class="action-btn">✅ Test Submit करें और उत्तर देखें</button>
+    <div id="quizResultBox" style="margin-top:14px;"></div>
+  </div>
+</div>
+
+<!-- ==================== PUBLIC STUDENT CHAT / BROADCAST ==================== -->
+<div id="communityView" class="page-view">
+  <div class="card-box">
+    <button class="back-btn" data-target="homeView">← Home पर वापस जाएं</button>
+    <h2>💬 Student Public Chat & Help</h2>
+
+    <div class="info-box">
+      <strong>📜 नियम व शर्तें (Terms & Conditions):</strong><br>
+      1. यहाँ सभी विद्यार्थी पढ़ाई व परीक्षा से जुड़ी मदद के लिए सार्वजनिक संदेश लिख सकते हैं।<br>
+      2. अभद्र भाषा, गाली-गलौज, spam या बाहरी लिंक लिखने पर संदेश अपने-आप हट जाएगा और संदिग्ध गतिविधि दर्ज होगी।<br>
+      3. नियम तोड़ने पर Admin द्वारा आपका अकाउंट Chat से Block किया जा सकता है।
+    </div>
+
+    <div id="chatBlockedNotice" class="warn-box" style="display:none;">
+      ⛔ नियम उल्लंघन / संदिग्ध गतिविधि के कारण आपको Public Chat से Block कर दिया गया है।
+    </div>
+
+    <div class="filter-group" id="chatComposerBox">
+      <textarea id="communityMsgInput" class="input-field" placeholder="अपना सवाल या मदद वाला संदेश लिखें..."></textarea>
+      <button id="sendCommunityMsgBtn" class="action-btn">📤 सार्वजनिक संदेश भेजें</button>
+    </div>
+
+    <h3>💭 हाल के छात्र संदेश</h3>
+    <div id="communityMessagesBox"></div>
+  </div>
+</div>
+
+<!-- ==================== 5. LEADERBOARD VIEW ==================== -->
+<div id="leaderboardView" class="page-view">
+  <div class="card-box">
+    <button class="back-btn" data-target="homeView">← Home पर वापस जाएं</button>
+    <h2>🏆 Study Accuracy Leaderboard</h2>
+
+    <div class="info-box">
+      <strong>📊 Academic Ranking:</strong><br>
+      यहाँ पढ़ाई में बेहतर प्रदर्शन करने वाले विद्यार्थियों की रैंकिंग कुल प्रश्नों के आधार पर <strong>Accuracy (%)</strong> और <strong>Quiz Score</strong> के अनुसार दिखती है।
+    </div>
+
+    <div id="leaderboardListContainer"></div>
+  </div>
+</div>
+
+<!-- ==================== 6. PREMIUM VIEW (TELEGRAM @Shivnan21) ==================== -->
+<div id="premiumView" class="page-view">
+  <div class="card-box">
+    <button class="back-btn" data-target="homeView">← Home पर वापस जाएं</button>
+    <h2>⭐ Premium Membership (₹50 / 30 Days)</h2>
+    <p><strong>1.</strong> Ad-Free पढ़ाई और सभी Premium Notes 30 दिनों तक वेबसाइट के अंदर खुलेंगे।</p>
+    <p><strong>2.</strong> 30 दिनों की अवधि समाप्त होते ही Premium सुविधा अपने-आप बंद हो जाएगी और आगे पढ़ने के लिए रिन्यूअल करना होगा।</p>
+    <p><strong>3.</strong> नीचे बटन दबाते ही आपकी डिटेल के साथ ऑटो मैसेज तैयार होगा और Telegram <strong>@Shivnan21</strong> खुल जाएगा। वहां से QR कोड लेकर पेमेंट करने के बाद Admin से अप्रूव कराएं।</p>
+    <button id="sendTelegramPremiumBtn" class="action-btn locked-btn">✈️ Telegram (@Shivnan21) पर Premium मैसेज भेजें</button>
+  </div>
+</div>
+
+<!-- ==================== 7. PROFILE VIEW ==================== -->
+<div id="profileView" class="page-view">
+  <div class="card-box">
+    <button class="back-btn" data-target="homeView">← Home पर वापस जाएं</button>
+    <h2>👤 Student Profile</h2>
+
+    <div class="profile-top">
+      <img id="profileAvatar" class="avatar-img" src="" alt="Profile Photo">
+      <div>
+        <p style="margin-bottom:4px;"><strong id="profName">-</strong></p>
+        <p id="profEmail" style="font-size:12px;color:#64748b;margin-bottom:6px;"></p>
+        <span id="planBadge" class="badge">Free Student</span>
+        <p id="premiumCountdownText" style="font-size:12px;font-weight:700;color:#b45309;margin-top:6px;">
+          Remaining: 0 Days
+        </p>
+      </div>
+    </div>
+
+    <div class="toggle-row">
+      <span>Default Google Profile Photo</span>
+      <input type="checkbox" id="defaultPhotoToggle" checked>
+    </div>
+
+    <div id="customPhotoBox" style="display:none;margin-bottom:12px;">
+      <p style="font-size:12px;">अपना Photo चुनें (Gallery से):</p>
+      <input type="file" id="customPhotoFile" accept="image/*" class="input-field">
+    </div>
+
+    <p><strong>सेशन:</strong> <span id="profSession">2026–2030</span></p>
+    <p><strong>Test Accuracy:</strong> <span id="profAccuracy">0 / 0 (0%)</span></p>
+    <p><strong>User UID:</strong> <span id="profUid" style="font-size:11px;word-break:break-all;">-</span></p>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <small>Quiz Score (+1 / -1)</small>
+        <strong id="profPoints">0</strong>
+      </div>
+      <div class="stat-box">
+        <small>Accuracy Percentage</small>
+        <strong id="profPercentStat">0%</strong>
+      </div>
+    </div>
+
+    <button id="logoutBtn" class="logout-btn">🚪 Logout</button>
+  </div>
+</div>
+
+<!-- ==================== 8. ISSUE / SUPPORT SECTION ==================== -->
+<div id="supportView" class="page-view">
+  <div class="card-box">
+    <button class="back-btn" data-target="homeView">← Home पर वापस जाएं</button>
+    <h2>🆘 Issue & Help Desk</h2>
+    <p>वेबसाइट में किसी भी समस्या के लिए Subject और पूरा संदेश लिखकर भेजें:</p>
+
+    <div class="filter-group">
+      <input type="text" id="issueSubjectInput" class="input-field" placeholder="Subject (जैसे: Notes नहीं खुल रहा / Quiz error)">
+      <textarea id="issueMessageInput" class="input-field" placeholder="अपनी समस्या का पूरा विवरण लिखें..."></textarea>
+      <button id="submitIssueBtn" class="action-btn">📨 Issue भेजें</button>
+    </div>
+
+    <div id="myIssuesBox"></div>
+  </div>
+</div>
+
+<!-- ==================== 9. ADMIN CONTROL PANEL ==================== -->
+<div id="adminView" class="page-view">
+  <div class="card-box">
+    <button class="back-btn" data-target="homeView">← Home पर वापस जाएं</button>
+    <h2>🛠️ Admin Control Panel</h2>
+
+    <h3>0. नया Notice Board Update डालें (7 Days Auto-Remove)</h3>
+    <div class="filter-group">
+      <input type="text" id="adminNoticeTitle" class="input-field" placeholder="Notice शीर्षक (जैसे: E-Kalyan Portal फिर से शुरू)">
+      <textarea id="adminNoticeText" class="input-field" placeholder="सभी छात्रों के लिए सूचना लिखें..."></textarea>
+      <input type="text" id="adminNoticeLink" class="input-field" placeholder="Optional Official Link (जैसे: https://ekalyan.cg.gov.in)">
+      <button id="addNoticeBtn" class="action-btn secondary-btn">📢 Notice Publish करें (7 दिन)</button>
+    </div>
+
+    <h3>1. नया Study Note जोड़ें</h3>
+    <div class="filter-group">
+      <input type="text" id="adminNoteTitle" class="input-field" placeholder="Note का नाम">
+      <select id="adminNoteCourse" class="input-field">
+        <option value="BA">BA</option>
+        <option value="BSc">BSc</option>
+        <option value="BCom">BCom</option>
+      </select>
+      <select id="adminNoteSem" class="input-field">
+        <option value="Sem-1">Sem-1</option>
+        <option value="Sem-2">Sem-2</option>
+        <option value="Sem-3">Sem-3</option>
+        <option value="Sem-4">Sem-4</option>
+      </select>
+      <select id="adminNoteSub" class="input-field">
+        <option value="History">History</option>
+        <option value="Political Science">Political Science</option>
+        <option value="Hindi">Hindi</option>
+        <option value="Physics">Physics</option>
+        <option value="Accountancy">Accountancy</option>
+      </select>
+      <label style="font-size:12px;color:#475569;">Device से PDF चुनें (Max ~650KB, या Drive Link दें):</label>
+      <input type="file" id="adminNotePdfFile" accept="application/pdf,.pdf" class="input-field">
+      <input type="text" id="adminNotePdfUrl" class="input-field" placeholder="या PDF / Drive Link (https://...)">
+      <label class="toggle-row" style="margin:0;">
+        <span>Premium Note (केवल Active Premium Students के लिए)</span>
+        <input type="checkbox" id="adminNotePremium">
+      </label>
+      <button id="addNoteBtn" class="action-btn">➕ Note सेव करें</button>
+    </div>
+
+    <h3>2. नया PYQ Paper जोड़ें</h3>
+    <div class="filter-group">
+      <input type="text" id="adminPyqTitle" class="input-field" placeholder="PYQ का नाम">
+      <input type="text" id="adminPyqYear" class="input-field" placeholder="Year (जैसे: 2025)">
+      <select id="adminPyqSem" class="input-field">
+        <option value="Sem-1">Sem-1</option>
+        <option value="Sem-2">Sem-2</option>
+        <option value="Sem-3">Sem-3</option>
+        <option value="Sem-4">Sem-4</option>
+      </select>
+      <select id="adminPyqSub" class="input-field">
+        <option value="History">History</option>
+        <option value="Political Science">Political Science</option>
+        <option value="Hindi">Hindi</option>
+        <option value="Physics">Physics</option>
+        <option value="Accountancy">Accountancy</option>
+      </select>
+      <label style="font-size:12px;color:#475569;">Device से Paper PDF चुनें (Max ~650KB, या Drive Link दें):</label>
+      <input type="file" id="adminPyqPdfFile" accept="application/pdf,.pdf" class="input-field">
+      <input type="text" id="adminPyqPdfUrl" class="input-field" placeholder="या Paper PDF / Drive Link (https://...)">
+      <button id="addPyqBtn" class="action-btn secondary-btn">➕ PYQ सेव करें</button>
+    </div>
+
+    <h3>3. Date-Wise Quiz Preview & Bulk Upload</h3>
+    <div class="filter-group">
+      <label style="font-size:12px;font-weight:600;color:#334155;">Quiz की तारीख (Date):</label>
+      <input type="date" id="adminQuizTargetDate" class="input-field">
+      <input type="text" id="adminQuizQuestion" class="input-field" placeholder="प्रश्न लिखें...">
+      <input type="text" id="adminQuizOpt0" class="input-field" placeholder="Option 1">
+      <input type="text" id="adminQuizOpt1" class="input-field" placeholder="Option 2">
+      <input type="text" id="adminQuizOpt2" class="input-field" placeholder="Option 3">
+      <input type="text" id="adminQuizOpt3" class="input-field" placeholder="Option 4">
+      <select id="adminQuizCorrect" class="input-field">
+        <option value="0">सही उत्तर: Option 1</option>
+        <option value="1">सही उत्तर: Option 2</option>
+        <option value="2">सही उत्तर: Option 3</option>
+        <option value="3">सही उत्तर: Option 4</option>
+      </select>
+      <button type="button" id="stageQuizPreviewBtn" class="action-btn secondary-btn">👁️ Preview में जोड़ें</button>
+    </div>
+
+    <div id="quizPreviewQueueBox"></div>
+    <button type="button" id="uploadStagedQuizzesBtn" class="action-btn" style="display:none;margin-bottom:12px;">
+      🚀 सभी Preview Quizzes Upload करें
+    </button>
+
+    <h3>3B. Date-Wise Old Quiz Manager (तारीख से देखें, बदलें या Cancel करें)</h3>
+    <div class="filter-group">
+      <label style="font-size:12px;font-weight:600;color:#334155;">तारीख चुनें (या ALL Dates देखें):</label>
+      <div class="btn-row">
+        <input type="date" id="manageQuizDateInput" class="input-field" style="flex:1;">
+        <button type="button" id="loadDateQuizzesBtn" class="action-btn secondary-btn small-btn">🔍 Date के Questions देखें</button>
+        <button type="button" id="loadAllQuizzesBtn" class="action-btn small-btn">📋 सभी Dates</button>
+      </div>
+    </div>
+    <div id="adminDateQuizSummary" class="item-meta"></div>
+    <div id="adminEditQuizFormBox" style="display:none;margin-bottom:12px;" class="item-card">
+      <p><strong>✏️ Question Edit करें</strong></p>
+      <div class="filter-group">
+        <input type="date" id="editQuizDateInput" class="input-field">
+        <input type="text" id="editQuizQuestionInput" class="input-field" placeholder="प्रश्न">
+        <input type="text" id="editQuizOpt0Input" class="input-field" placeholder="Option 1">
+        <input type="text" id="editQuizOpt1Input" class="input-field" placeholder="Option 2">
+        <input type="text" id="editQuizOpt2Input" class="input-field" placeholder="Option 3">
+        <input type="text" id="editQuizOpt3Input" class="input-field" placeholder="Option 4">
+        <select id="editQuizCorrectSelect" class="input-field">
+          <option value="0">सही उत्तर: Option 1</option>
+          <option value="1">सही उत्तर: Option 2</option>
+          <option value="2">सही उत्तर: Option 3</option>
+          <option value="3">सही उत्तर: Option 4</option>
+        </select>
+        <div class="btn-row">
+          <button type="button" id="saveEditedQuizBtn" class="action-btn secondary-btn small-btn">💾 बदलाव सेव करें</button>
+          <button type="button" id="cancelEditQuizBtn" class="action-btn danger-btn small-btn">✕ Edit रद्द करें</button>
+        </div>
+      </div>
+    </div>
+    <div id="adminDateQuizzesListBox"></div>
+
+    <h3>4. Student Premium (30 Days) कंट्रोल</h3>
+    <div class="filter-group">
+      <input type="text" id="adminTargetUid" class="input-field" placeholder="Student की UID">
+      <select id="adminPremiumChoice" class="input-field">
+        <option value="activate30">30 Days Premium Activate करें</option>
+        <option value="deactivate">Premium हटाएं (Free User करें)</option>
+      </select>
+      <button id="updateStudentAccountBtn" class="action-btn">⭐ Student Premium अपडेट करें</button>
+    </div>
+
+    <h3>5. Chat Moderation: Suspicious Activity & Student Block</h3>
+    <div class="filter-group">
+      <input type="text" id="adminModUid" class="input-field" placeholder="Student की UID (Block / Unblock करने के लिए)">
+      <div class="btn-row">
+        <button type="button" id="blockStudentChatBtn" class="action-btn danger-btn">⛔ Chat Block करें</button>
+        <button type="button" id="unblockStudentChatBtn" class="action-btn secondary-btn">✅ Chat Unblock करें</button>
+      </div>
+    </div>
+    <div id="adminSuspiciousLogsBox"></div>
+
+    <h3>6. Notes और PYQ Delete करें</h3>
+    <div id="adminManageItemsBox"></div>
+
+    <h3>7. Student Issues (Resolve करते ही हट जाएंगे)</h3>
+    <div id="adminIssuesBox"></div>
+  </div>
+</div>
+
+<!-- Floating Telegram Support Button -->
+<button type="button" id="floatingTgBtn" class="tg-float-btn">✈️ Telegram Support</button>
+
+<!-- In-App PDF & Document Viewer Modal -->
+<div id="pdfViewerModal" class="viewer-backdrop">
+  <div class="viewer-bar">
+    <span id="viewerTitle" style="font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Document Viewer</span>
+    <button type="button" id="closeViewerBtn" class="action-btn danger-btn small-btn">✕ बंद करें</button>
+  </div>
+  <div class="viewer-content-wrap" id="viewerContentWrap"></div>
+</div>
+
+<!-- Center Popup Modal -->
+<div id="centerPopup" class="popup-backdrop">
+  <div class="popup-card">
+    <h3 id="popupTitle">सूचना</h3>
+    <p id="popupText"></p>
+    <button id="popupOkBtn" class="action-btn">ठीक है (OK)</button>
+  </div>
+</div>
+
+<footer>
+  <p>SKMU STUDENT HUB</p>
+  <p>Made for Hindi Medium Students ❤️</p>
+  <p>Session 2026–2030</p>
+</footer>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
+  setPersistence,
+  browserLocalPersistence,
+  onAuthStateChanged,
+  signOut
+}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  addDoc,
+  deleteDoc,
+  collection,
+  getDocs,
+  serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const TELEGRAM_ADMIN_USERNAME = "Shivnan21";
+
+if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+}
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCuChMSxzkkl-e35ieBpMxML0cKN0pS3WQ",
+  authDomain: "skmu-student-hub.firebaseapp.com",
+  projectId: "skmu-student-hub",
+  storageBucket: "skmu-student-hub.firebasestorage.app",
+  messagingSenderId: "85488882387",
+  appId: "1:85488882387:web:4ee0a4bb75280dcaed3a26",
+  measurementId: "G-EPKDY35Q62"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
+
+try {
+  await setPersistence(auth, browserLocalPersistence);
+  await getRedirectResult(auth);
+} catch (e) {
+  console.warn("Auth init/redirect check:", e?.message || e);
+}
+
+function getTodayDateString() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function timestampToDateString(ts) {
+  if (!ts) return getTodayDateString();
+  const ms = typeof ts === "number" ? ts : (ts?.toMillis ? ts.toMillis() : Date.now());
+  const dt = new Date(ms);
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth() + 1).padStart(2, "0");
+  const d = String(dt.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+const adminQuizTargetDate = document.getElementById("adminQuizTargetDate");
+const manageQuizDateInput = document.getElementById("manageQuizDateInput");
+if (adminQuizTargetDate) adminQuizTargetDate.value = getTodayDateString();
+if (manageQuizDateInput) manageQuizDateInput.value = getTodayDateString();
+
+const centerPopup = document.getElementById("centerPopup");
+const popupTitle = document.getElementById("popupTitle");
+const popupText = document.getElementById("popupText");
+const popupOkBtn = document.getElementById("popupOkBtn");
+let afterPopupAction = null;
+
+function showPopup(text, title = "सूचना", onOk = null) {
+  popupTitle.textContent = title;
+  popupText.textContent = text;
+  afterPopupAction = typeof onOk === "function" ? onOk : null;
+  centerPopup.classList.add("show");
+}
+
+popupOkBtn.addEventListener("click", () => {
+  centerPopup.classList.remove("show");
+  if (afterPopupAction) {
+    const fn = afterPopupAction;
+    afterPopupAction = null;
+    fn();
+  }
+});
+
+// In-App PDF & Document Viewer
+const pdfViewerModal = document.getElementById("pdfViewerModal");
+const viewerTitle = document.getElementById("viewerTitle");
+const viewerContentWrap = document.getElementById("viewerContentWrap");
+
+function base64PdfToUint8Array(dataUrl) {
+  const base64Part = dataUrl.split(",")[1] || "";
+  const binaryStr = atob(base64Part);
+  const len = binaryStr.length;
+  const bytes = new Uint8Array(len);
+  for (let i = 0; i < len; i++) {
+    bytes[i] = binaryStr.charCodeAt(i);
+  }
+  return bytes;
+}
+
+async function renderPdfPagesIntoContainer(sourceObj, container) {
+  container.innerHTML = `<p style="color:#fff;text-align:center;padding:18px;">PDF Pages लोड हो रहे हैं...</p>`;
+  if (!window.pdfjsLib) {
+    container.innerHTML = `<p style="color:#fecaca;text-align:center;padding:18px;">PDF Viewer library लोड नहीं हो सकी। इंटरनेट चेक करें।</p>`;
+    return;
+  }
+
+  try {
+    const loadingTask = window.pdfjsLib.getDocument(sourceObj);
+    const pdfDoc = await loadingTask.promise;
+    container.innerHTML = "";
+
+    const containerWidth = Math.max(280, (container.clientWidth || 340) - 24);
+
+    for (let pageNum = 1; pageNum <= pdfDoc.numPages; pageNum++) {
+      const page = await pdfDoc.getPage(pageNum);
+      const unscaledViewport = page.getViewport({ scale: 1 });
+      const scale = Math.min(2.2, Math.max(1, containerWidth / unscaledViewport.width));
+      const viewport = page.getViewport({ scale });
+
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = Math.floor(viewport.width);
+      canvas.height = Math.floor(viewport.height);
+
+      container.appendChild(canvas);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+    }
+  } catch (err) {
+    container.innerHTML = `<p style="color:#fecaca;text-align:center;padding:18px;">PDF render करने में समस्या आई: ${err?.message || "Invalid PDF"}</p>`;
+  }
+}
+
+async function openInAppViewer(title, rawUrl) {
+  const trimmed = (rawUrl || "").trim();
+  if (!trimmed) {
+    showPopup("इस सामग्री में अभी PDF या लिंक नहीं जोड़ा गया है।", "उपलब्ध नहीं");
+    return;
+  }
+
+  viewerTitle.textContent = title || "Document Viewer";
+  viewerContentWrap.innerHTML = "";
+  pdfViewerModal.classList.add("show");
+
+  if (trimmed.startsWith("data:application/pdf")) {
+    const bytes = base64PdfToUint8Array(trimmed);
+    await renderPdfPagesIntoContainer({ data: bytes }, viewerContentWrap);
+    return;
+  }
+
+  const driveMatch = trimmed.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+  if (driveMatch && driveMatch[1]) {
+    viewerContentWrap.innerHTML = `<iframe src="https://drive.google.com/file/d/${driveMatch[1]}/preview"></iframe>`;
+    return;
+  }
+
+  if (trimmed.toLowerCase().endsWith(".pdf")) {
+    await renderPdfPagesIntoContainer({ url: trimmed }, viewerContentWrap);
+    return;
+  }
+
+  viewerContentWrap.innerHTML = `<iframe src="${trimmed}"></iframe>`;
+}
+
+document.getElementById("closeViewerBtn").addEventListener("click", () => {
+  viewerContentWrap.innerHTML = "";
+  pdfViewerModal.classList.remove("show");
+});
+
+viewerContentWrap.addEventListener("contextmenu", (e) => e.preventDefault());
+
+const loginStrip = document.getElementById("loginStrip");
+const loginBtn = document.getElementById("loginBtn");
+const logoutBtn = document.getElementById("logoutBtn");
+const adminNavBtn = document.getElementById("adminNavBtn");
+const premiumNavBtn = document.getElementById("premiumNavBtn");
+const homePremiumBanner = document.getElementById("homePremiumBanner");
+const bellBtn = document.getElementById("bellBtn");
+const bellBadge = document.getElementById("bellBadge");
+
+const profileAvatar = document.getElementById("profileAvatar");
+const defaultPhotoToggle = document.getElementById("defaultPhotoToggle");
+const customPhotoBox = document.getElementById("customPhotoBox");
+const customPhotoFile = document.getElementById("customPhotoFile");
+
+const profName = document.getElementById("profName");
+const profEmail = document.getElementById("profEmail");
+const profSession = document.getElementById("profSession");
+const profAccuracy = document.getElementById("profAccuracy");
+const profUid = document.getElementById("profUid");
+const profPoints = document.getElementById("profPoints");
+const profPercentStat = document.getElementById("profPercentStat");
+const planBadge = document.getElementById("planBadge");
+const premiumCountdownText = document.getElementById("premiumCountdownText");
+
+let currentUser = null;
+let currentProfile = null;
+let stagedQuizzes = [];
+let editingQuizId = null;
+let manageQuizFilterMode = "DATE";
+let isAuthBooting = true;
+
+const FALLBACK_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+    <rect width="80" height="80" fill="#1d4ed8"/>
+    <circle cx="40" cy="30" r="14" fill="#ffffff"/>
+    <path d="M16 70c2-14 14-22 24-22s22 8 24 22" fill="#ffffff"/>
+  </svg>`
+);
+
+function getRemainingPremiumDays(profile) {
+  if (!profile || profile.isPremium !== true || !profile.premiumExpiresAt) return 0;
+  const diff = Number(profile.premiumExpiresAt) - Date.now();
+  if (diff <= 0) return 0;
+  return Math.ceil(diff / (1000 * 60 * 60 * 24));
+}
+
+function hasActivePremium(profile) {
+  if (!profile) return false;
+  if (profile.role === "admin") return true;
+  return getRemainingPremiumDays(profile) > 0;
+}
+
+function isAdmin() {
+  return currentProfile?.role === "admin";
+}
+
+function getResolvedAvatar(profile, fallbackGooglePhoto = "") {
+  if (profile?.useDefaultPhoto === false && profile?.customPhotoUrl) {
+    return profile.customPhotoUrl;
+  }
+  return fallbackGooglePhoto || profile?.customPhotoUrl || FALLBACK_AVATAR;
+}
+
+function fileToDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function openTelegramWithAutoMessage(messageText) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(messageText).catch(() => {});
+  }
+  const url = `https://t.me/${TELEGRAM_ADMIN_USERNAME}`;
+  window.open(url, "_blank");
+  showPopup(
+    `Auto-generated message तैयार है:\n\n"${messageText}"\n\nTelegram (@${TELEGRAM_ADMIN_USERNAME}) खुल रहा है — मैसेज कॉपी भी हो गया है, वहां पेस्ट करके भेज दें।`,
+    "Telegram Support"
+  );
+}
+
+// ==========================================
+// BELL NOTIFICATIONS
+// ==========================================
+async function createNotification(title, message, targetUid = "ALL") {
+  try {
+    await addDoc(collection(db, "notifications"), {
+      title,
+      message,
+      targetUid,
+      readBy: [],
+      createdAt: Date.now()
+    });
+  } catch (e) {}
+}
+
+async function refreshBellBadge() {
+  if (!currentUser) {
+    bellBadge.textContent = "0";
+    bellBadge.classList.remove("show");
+    return;
+  }
+  try {
+    const snap = await getDocs(collection(db, "notifications"));
+    let unread = 0;
+    snap.forEach((d) => {
+      const n = d.data();
+      const forMe = n.targetUid === "ALL" || n.targetUid === currentUser.uid;
+      const readArr = Array.isArray(n.readBy) ? n.readBy : [];
+      if (forMe && !readArr.includes(currentUser.uid)) {
+        unread++;
+      }
+    });
+    if (unread > 0) {
+      bellBadge.textContent = String(unread);
+      bellBadge.classList.add("show");
+    } else {
+      bellBadge.textContent = "0";
+      bellBadge.classList.remove("show");
+    }
+  } catch (e) {}
+}
+
+async function renderNotificationsView() {
+  const box = document.getElementById("notificationsListContainer");
+  if (!currentUser) {
+    box.innerHTML = "<p>कृपया पहले Login करें।</p>";
+    return;
+  }
+  box.innerHTML = "<p>Notifications लोड हो रहे हैं...</p>";
+  try {
+    const snap = await getDocs(collection(db, "notifications"));
+    const list = [];
+    snap.forEach((d) => {
+      const n = d.data();
+      if (n.targetUid === "ALL" || n.targetUid === currentUser.uid) {
+        const readArr = Array.isArray(n.readBy) ? n.readBy : [];
+        list.push({
+          id: d.id,
+          ...n,
+          isRead: readArr.includes(currentUser.uid),
+          readBy: readArr
+        });
+      }
+    });
+    list.sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+
+    if (list.length === 0) {
+      box.innerHTML = "<p>अभी कोई Notification नहीं है।</p>";
+      await refreshBellBadge();
+      return;
+    }
+
+    box.innerHTML = "";
+    list.forEach((n) => {
+      const card = document.createElement("div");
+      card.className = `item-card ${n.isRead ? "" : "unread-notif"}`;
+      card.innerHTML = `
+        <div class="item-card-header">
+          <span class="item-title">${n.title}</span>
+          <span class="${n.isRead ? "tag-free" : "tag-wrong"}">${n.isRead ? "पढ़ा गया" : "नया"}</span>
+        </div>
+        <div class="item-meta">${n.message}</div>
+        <button type="button" class="action-btn small-btn">${n.isRead ? "विवरण देखें" : "खोलें और Read करें"}</button>
+      `;
+      card.querySelector("button").addEventListener("click", async () => {
+        if (!n.isRead) {
+          const nextRead = [...new Set([...n.readBy, currentUser.uid])];
+          await setDoc(doc(db, "notifications", n.id), { readBy: nextRead }, { merge: true });
+          n.isRead = true;
+          n.readBy = nextRead;
+          await refreshBellBadge();
+          renderNotificationsView();
+        }
+        showPopup(n.message, n.title);
+      });
+      box.appendChild(card);
+    });
+    await refreshBellBadge();
+  } catch (e) {
+    box.innerHTML = "<p>Notifications लोड नहीं हो पाए।</p>";
+  }
+}
+
+bellBtn.addEventListener("click", () => {
+  if (!currentUser) {
+    showPopup("Notifications देखने के लिए पहले Login करें।", "Login आवश्यक");
+    return;
+  }
+  openSection("notificationsView");
+});
+
+// ==========================================
+// NOTICE BOARD (7 DAYS AUTO-REMOVE + OPTIONAL LINK)
+// ==========================================
+const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+
+async function renderNoticeBoard() {
+  const box = document.getElementById("noticeListContainer");
+  box.innerHTML = "<p>Notices लोड हो रहे हैं...</p>";
+  try {
+    const snap = await getDocs(collection(db, "notices"));
+    const now = Date.now();
+    const activeNotices = [];
+
+    for (const d of snap.docs) {
+      const item = d.data();
+      const exp = Number(item.expiresAt || ((item.createdAt || now) + SEVEN_DAYS_MS));
+      if (now >= exp) {
+        try {
+          await deleteDoc(doc(db, "notices", d.id));
+        } catch (delErr) {}
+      } else {
+        activeNotices.push({ id: d.id, ...item, expiresAt: exp });
+      }
+    }
+
+    activeNotices.sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+
+    if (activeNotices.length === 0) {
+      box.innerHTML = "<p>अभी कोई सक्रिय Notice उपलब्ध नहीं है (7 दिन पूरे होने पर Notices अपने-आप हट जाते हैं)।</p>";
+      return;
+    }
+
+    box.innerHTML = "";
+    activeNotices.forEach((n) => {
+      const daysLeft = Math.max(1, Math.ceil((n.expiresAt - now) / (1000 * 60 * 60 * 24)));
+      const cleanUrl = (n.linkUrl || "").trim();
+      const hasValidLink = cleanUrl.startsWith("http://") || cleanUrl.startsWith("https://");
+
+      const card = document.createElement("div");
+      card.className = "item-card";
+      card.innerHTML = `
+        <div class="item-card-header">
+          <span class="item-title">📌 ${n.title}</span>
+          <span class="tag-free">${daysLeft} दिन बाकी</span>
+        </div>
+        <p style="margin-top:6px;">${n.message}</p>
+        <div class="notice-extra"></div>
+      `;
+
+      const extraWrap = card.querySelector(".notice-extra");
+      if (hasValidLink) {
+        const linkBtn = document.createElement("button");
+        linkBtn.type = "button";
+        linkBtn.className = "action-btn secondary-btn";
+        linkBtn.style.marginTop = "8px";
+        linkBtn.textContent = "🔗 संबंधित वेबसाइट खोलें";
+        linkBtn.addEventListener("click", () => {
+          window.open(cleanUrl, "_blank", "noopener,noreferrer");
+        });
+        extraWrap.appendChild(linkBtn);
+      }
+
+      box.appendChild(card);
+    });
+  } catch (e) {
+    box.innerHTML = "<p>Notices लोड नहीं हो पाए।</p>";
+  }
+}
+
+// ==========================================
+// PUBLIC STUDENT CHAT + AUTO-MODERATION + BLOCK
+// ==========================================
+const BLOCKED_WORDS = [
+  "gali", "madarchod", "bhosdike", "chutiya", "mc", "bc",
+  "randi", "harami", "kutta", "spam", "scam", "fraud", "hack"
+];
+
+function checkSuspiciousMessage(text) {
+  const lower = text.toLowerCase();
+  if (/https?:\/\/|www\.|t\.me\/|wa\.me\//i.test(text)) {
+    return "बाहरी लिंक भेजना प्रतिबंधित है।";
+  }
+  for (const bad of BLOCKED_WORDS) {
+    if (lower.includes(bad)) {
+      return "अभद्र या प्रतिबंधित शब्द का उपयोग पाया गया।";
+    }
+  }
+  return "";
+}
+
+async function logSuspiciousActivity(reason, sampleText) {
+  if (!currentUser) return;
+  const nextCount = Number(currentProfile?.suspiciousCount || 0) + 1;
+  await setDoc(doc(db, "users", currentUser.uid), {
+    suspiciousCount: nextCount,
+    lastSuspiciousReason: reason
+  }, { merge: true });
+  currentProfile = { ...currentProfile, suspiciousCount: nextCount };
+
+  await addDoc(collection(db, "suspicious_logs"), {
+    uid: currentUser.uid,
+    name: currentProfile?.name || "Student",
+    email: currentProfile?.email || "",
+    reason,
+    sample: sampleText.slice(0, 140),
+    suspiciousCount: nextCount,
+    createdAt: Date.now()
+  });
+}
+
+async function renderCommunityChat() {
+  const box = document.getElementById("communityMessagesBox");
+  const blockedNotice = document.getElementById("chatBlockedNotice");
+  const composer = document.getElementById("chatComposerBox");
+
+  const isBlocked = currentProfile?.isChatBlocked === true && !isAdmin();
+  blockedNotice.style.display = isBlocked ? "block" : "none";
+  composer.style.display = isBlocked ? "none" : "flex";
+
+  box.innerHTML = "<p>चर्चा लोड हो रही है...</p>";
+  try {
+    const snap = await getDocs(collection(db, "community_messages"));
+    const msgs = [];
+    snap.forEach((d) => msgs.push({ id: d.id, ...d.data() }));
+    msgs.sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+
+    if (msgs.length === 0) {
+      box.innerHTML = "<p>अभी कोई सार्वजनिक संदेश नहीं है। पढ़ाई से जुड़ा पहला संदेश लिखें।</p>";
+      return;
+    }
+
+    box.innerHTML = "";
+    msgs.slice(0, 40).forEach((m) => {
+      const card = document.createElement("div");
+      card.className = "item-card";
+      card.innerHTML = `
+        <div class="item-card-header">
+          <span class="item-title">${m.senderName || "Student"}</span>
+          <span class="badge">${m.senderUid === currentProfile?.uid ? "आप" : "Student"}</span>
+        </div>
+        <p style="margin-top:4px;">${m.text}</p>
+        <div class="item-meta">UID: ${m.senderUid || "-"}</div>
+      `;
+      box.appendChild(card);
+    });
+  } catch (e) {
+    box.innerHTML = "<p>संदेश लोड नहीं हो पाए।</p>";
+  }
+}
+
+document.getElementById("sendCommunityMsgBtn").addEventListener("click", async () => {
+  if (!currentUser) {
+    showPopup("संदेश भेजने के लिए पहले Login करें।", "Login आवश्यक");
+    return;
+  }
+  if (currentProfile?.isChatBlocked === true && !isAdmin()) {
+    showPopup("आपका अकाउंट Chat से Block किया गया है।", "Blocked");
+    return;
+  }
+
+  const input = document.getElementById("communityMsgInput");
+  const text = (input.value || "").trim();
+  if (!text) {
+    showPopup("कृपया संदेश लिखें।", "खाली संदेश");
+    return;
+  }
+
+  const violationReason = checkSuspiciousMessage(text);
+  if (violationReason) {
+    input.value = "";
+    await logSuspiciousActivity(violationReason, text);
+    showPopup(
+      `आपका संदेश नियमों के विरुद्ध होने के कारण हटा दिया गया है (${violationReason})। आपकी संदिग्ध गतिविधि दर्ज कर ली गई है।`,
+      "Auto-Moderation Alert"
+    );
+    return;
+  }
+
+  await addDoc(collection(db, "community_messages"), {
+    senderUid: currentUser.uid,
+    senderName: currentProfile?.name || "Student",
+    text,
+    createdAt: Date.now()
+  });
+
+  input.value = "";
+  renderCommunityChat();
+});
+
+// ==========================================
+// NAVIGATION & SESSION SYNC
+// ==========================================
+function openSection(targetId) {
+  if (targetId === "adminView" && !isAdmin()) {
+    showPopup("यह सेक्शन केवल Admin के लिए है।", "Access Denied");
+    targetId = "homeView";
+  }
+
+  document.querySelectorAll(".page-view").forEach((v) => v.classList.remove("active-view"));
+  const el = document.getElementById(targetId);
+  if (el) el.classList.add("active-view");
+
+  document.querySelectorAll(".nav-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.target === targetId);
+  });
+
+  if (targetId === "notificationsView") renderNotificationsView();
+  if (targetId === "noticeView") renderNoticeBoard();
+  if (targetId === "notesView") renderNotes();
+  if (targetId === "pyqView") renderPyq();
+  if (targetId === "quizView") renderQuiz();
+  if (targetId === "communityView") renderCommunityChat();
+  if (targetId === "leaderboardView") renderLeaderboard();
+  if (targetId === "profileView") syncProfileUI();
+  if (targetId === "supportView") renderMyIssues();
+  if (targetId === "adminView") {
+    renderStagedQuizPreview();
+    renderAdminDateQuizzes();
+    renderAdminSuspiciousLogs();
+    renderAdminManageItems();
+    renderAdminIssues();
+  }
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function syncProfileUI() {
+  if (currentUser && currentProfile && currentProfile.isPremium === true && currentProfile.role !== "admin") {
+    if (getRemainingPremiumDays(currentProfile) <= 0) {
+      await setDoc(doc(db, "users", currentUser.uid), { isPremium: false, premiumExpiresAt: 0 }, { merge: true });
+      currentProfile = { ...currentProfile, isPremium: false, premiumExpiresAt: 0 };
+    }
+  }
+
+  const activePrem = hasActivePremium(currentProfile);
+  const remDays = getRemainingPremiumDays(currentProfile);
+  const pts = Number(currentProfile?.points || 0);
+  const totalQ = Number(currentProfile?.totalQuestions || 0);
+  const rightQ = Number(currentProfile?.correctQuestions || 0);
+  const accPct = totalQ > 0 ? Math.round((rightQ / totalQ) * 100) : 0;
+
+  adminNavBtn.style.display = isAdmin() ? "inline-block" : "none";
+
+  const hidePremiumOffers = activePrem && !isAdmin();
+  homePremiumBanner.style.display = hidePremiumOffers ? "none" : "block";
+  premiumNavBtn.style.display = hidePremiumOffers ? "none" : "inline-block";
+
+  if (isAdmin()) {
+    planBadge.textContent = "🛠️ Admin";
+    planBadge.className = "badge premium-badge";
+    premiumCountdownText.textContent = "Admin Access Active";
+  } else if (activePrem) {
+    planBadge.textContent = `⭐ Premium (${remDays}d left)`;
+    planBadge.className = "badge premium-badge";
+    premiumCountdownText.textContent = `Premium Remaining: ${remDays} Days`;
+  } else {
+    planBadge.textContent = "Free Student";
+    planBadge.className = "badge";
+    premiumCountdownText.textContent = "Premium Remaining: 0 Days (Free User)";
+  }
+
+  const useDefault = currentProfile?.useDefaultPhoto !== false;
+  defaultPhotoToggle.checked = useDefault;
+  customPhotoBox.style.display = useDefault ? "none" : "block";
+  profileAvatar.src = getResolvedAvatar(currentProfile, currentUser?.photoURL || "");
+
+  profName.textContent = currentProfile?.name || currentUser?.displayName || "Student";
+  profEmail.textContent = currentProfile?.email || currentUser?.email || "";
+  profSession.textContent = currentProfile?.session || "2026–2030";
+  profAccuracy.textContent = `${rightQ} / ${totalQ} (${accPct}%)`;
+  profUid.textContent = currentUser?.uid || "-";
+  profPoints.textContent = pts;
+  profPercentStat.textContent = `${accPct}%`;
+
+  await refreshBellBadge();
+}
+
+async function loadOrCreateProfile(user) {
+  const ref = doc(db, "users", user.uid);
+  const snap = await getDoc(ref);
+
+  if (!snap.exists()) {
+    const fresh = {
+      uid: user.uid,
+      name: user.displayName || "Student",
+      email: user.email || "",
+      googlePhoto: user.photoURL || "",
+      session: "2026-2030",
+      role: "student",
+      isPremium: false,
+      premiumExpiresAt: 0,
+      isChatBlocked: false,
+      suspiciousCount: 0,
+      points: 0,
+      totalQuestions: 0,
+      correctQuestions: 0,
+      attemptedQuizIds: [],
+      useDefaultPhoto: true,
+      customPhotoUrl: "",
+      createdAt: serverTimestamp(),
+      lastLoginAt: serverTimestamp()
+    };
+    await setDoc(ref, fresh);
+    currentProfile = fresh;
+  } else {
+    let data = snap.data();
+    if (data.isPremium === true && data.role !== "admin" && getRemainingPremiumDays(data) <= 0) {
+      await setDoc(ref, { isPremium: false, premiumExpiresAt: 0 }, { merge: true });
+      data = { ...data, isPremium: false, premiumExpiresAt: 0 };
+    }
+    await setDoc(ref, {
+      name: user.displayName || data.name || "Student",
+      email: user.email || data.email || "",
+      googlePhoto: user.photoURL || data.googlePhoto || "",
+      lastLoginAt: serverTimestamp()
+    }, { merge: true });
+    currentProfile = {
+      ...data,
+      googlePhoto: user.photoURL || data.googlePhoto || "",
+      points: Number(data.points || 0),
+      totalQuestions: Number(data.totalQuestions || 0),
+      correctQuestions: Number(data.correctQuestions || 0),
+      suspiciousCount: Number(data.suspiciousCount || 0),
+      attemptedQuizIds: Array.isArray(data.attemptedQuizIds) ? data.attemptedQuizIds : []
+    };
+  }
+
+  await syncProfileUI();
+}
+
+loginBtn.addEventListener("click", async () => {
+  try {
+    loginBtn.disabled = true;
+    await signInWithPopup(auth, provider);
+  } catch (e) {
+    const code = e?.code || "";
+    if (
+      code === "auth/popup-blocked" ||
+      code === "auth/popup-closed-by-user" ||
+      code === "auth/cancelled-popup-request" ||
+      code === "auth/operation-not-supported-in-this-environment"
+    ) {
+      try {
+        await signInWithRedirect(auth, provider);
+        return;
+      } catch (redirErr) {
+        showPopup(redirErr.message, "Login Error");
+      }
+    } else {
+      showPopup(e.message, "Login Error");
+    }
+  } finally {
+    loginBtn.disabled = false;
+  }
+});
+
+onAuthStateChanged(auth, async (user) => {
+  currentUser = user;
+  if (user) {
+    loginStrip.style.display = "none";
+    try {
+      await loadOrCreateProfile(user);
+      if (!isAuthBooting) {
+        showPopup(`स्वागत है, ${currentProfile.name}!`, "Login सफल");
+      }
+    } catch (e) {
+      showPopup(e.message, "Profile Error");
+    }
+  } else {
+    loginStrip.style.display = "block";
+    currentProfile = null;
+    await syncProfileUI();
+    openSection("homeView");
+  }
+  isAuthBooting = false;
+});
+
+logoutBtn.addEventListener("click", async () => {
+  await signOut(auth);
+  showPopup("आप सफलतापूर्वक Logout हो गए हैं।", "Logout");
+});
+
+defaultPhotoToggle.addEventListener("change", async () => {
+  if (!currentUser) return;
+  const val = defaultPhotoToggle.checked;
+  await setDoc(doc(db, "users", currentUser.uid), { useDefaultPhoto: val }, { merge: true });
+  currentProfile = { ...currentProfile, useDefaultPhoto: val };
+  await syncProfileUI();
+});
+
+customPhotoFile.addEventListener("change", async () => {
+  const file = customPhotoFile.files?.[0];
+  if (!file || !currentUser) return;
+  if (file.size > 600000) {
+    showPopup("कृपया 600KB से छोटी photo चुनें।", "Photo Size");
+    return;
+  }
+  const dataUrl = await fileToDataUrl(file);
+  await setDoc(doc(db, "users", currentUser.uid), {
+    useDefaultPhoto: false,
+    customPhotoUrl: dataUrl
+  }, { merge: true });
+  currentProfile = { ...currentProfile, useDefaultPhoto: false, customPhotoUrl: dataUrl };
+  await syncProfileUI();
+  showPopup("आपकी नई Profile Photo सेव हो गई है।", "Photo Updated");
+});
+
+// ==========================================
+// NOTES & PYQ
+// ==========================================
+const noteCourseFilter = document.getElementById("noteCourseFilter");
+const noteSemFilter = document.getElementById("noteSemFilter");
+const noteSubjectFilter = document.getElementById("noteSubjectFilter");
+const notesListContainer = document.getElementById("notesListContainer");
+
+async function fetchNotesFromDb() {
+  const list = [];
+  try {
+    const snap = await getDocs(collection(db, "notes"));
+    snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+  } catch (e) {}
+  return list;
+}
+
+async function renderNotes() {
+  notesListContainer.innerHTML = "<p>Notes लोड हो रहे हैं...</p>";
+  await syncProfileUI();
+  const allNotes = await fetchNotesFromDb();
+  const cVal = noteCourseFilter.value;
+  const sVal = noteSemFilter.value;
+  const subVal = noteSubjectFilter.value;
+
+  const filtered = allNotes.filter((n) =>
+    (cVal === "ALL" || n.course === cVal) &&
+    (sVal === "ALL" || n.semester === sVal) &&
+    (subVal === "ALL" || n.subject === subVal)
+  );
+
+  if (filtered.length === 0) {
+    notesListContainer.innerHTML = "<p>अभी इस फ़िल्टर के लिए कोई Note उपलब्ध नहीं है।</p>";
+    return;
+  }
+
+  const canAccessPremium = hasActivePremium(currentProfile);
+  notesListContainer.innerHTML = "";
+
+  filtered.forEach((note) => {
+    const isPremNote = note.isPremium === true;
+    const isLocked = isPremNote && !canAccessPremium;
+
+    const card = document.createElement("div");
+    card.className = "item-card";
+    card.innerHTML = `
+      <div class="item-card-header">
+        <span class="item-title">${note.title}</span>
+        <span class="${isPremNote ? "tag-premium" : "tag-free"}">${isPremNote ? "⭐ Premium" : "Free"}</span>
+      </div>
+      <div class="item-meta">${note.course || ""} • ${note.semester || ""} • ${note.subject || ""}</div>
+      <button class="action-btn ${isLocked ? "locked-btn" : ""}">
+        ${isLocked ? "🔒 Premium Member Only — Buy ₹50 / 30 Days" : "👁️ वेबसाइट में पढ़ें"}
+      </button>
+    `;
+
+    card.querySelector("button").addEventListener("click", () => {
+      if (isLocked) {
+        showPopup(
+          "You are not a Premium member (या आपका 30-दिन का Premium समाप्त हो गया है)। यह Note खोलने के लिए पहले Premium Membership लें।",
+          "Premium Required",
+          () => openSection("premiumView")
+        );
+        return;
+      }
+      openInAppViewer(note.title, note.pdfUrl);
+    });
+
+    notesListContainer.appendChild(card);
+  });
+}
+
+noteCourseFilter.addEventListener("change", renderNotes);
+noteSemFilter.addEventListener("change", renderNotes);
+noteSubjectFilter.addEventListener("change", renderNotes);
+
+const pyqSearchInput = document.getElementById("pyqSearchInput");
+const pyqSemFilter = document.getElementById("pyqSemFilter");
+const pyqSubjectFilter = document.getElementById("pyqSubjectFilter");
+const pyqListContainer = document.getElementById("pyqListContainer");
+
+async function fetchPyqFromDb() {
+  const list = [];
+  try {
+    const snap = await getDocs(collection(db, "pyq"));
+    snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+  } catch (e) {}
+  return list;
+}
+
+async function renderPyq() {
+  pyqListContainer.innerHTML = "<p>PYQ लोड हो रहे हैं...</p>";
+  const allPyq = await fetchPyqFromDb();
+  const qText = (pyqSearchInput.value || "").trim().toLowerCase();
+  const sVal = pyqSemFilter.value;
+  const subVal = pyqSubjectFilter.value;
+
+  const filtered = allPyq.filter((p) => {
+    const okSem = sVal === "ALL" || p.semester === sVal;
+    const okSub = subVal === "ALL" || p.subject === subVal;
+    const okSearch = !qText ||
+      (p.title || "").toLowerCase().includes(qText) ||
+      (p.subject || "").toLowerCase().includes(qText) ||
+      (p.year || "").toLowerCase().includes(qText);
+    return okSem && okSub && okSearch;
+  });
+
+  if (filtered.length === 0) {
+    pyqListContainer.innerHTML = "<p>कोई PYQ नहीं मिला।</p>";
+    return;
+  }
+
+  pyqListContainer.innerHTML = "";
+  filtered.forEach((item) => {
+    const card = document.createElement("div");
+    card.className = "item-card";
+    card.innerHTML = `
+      <div class="item-card-header">
+        <span class="item-title">${item.title}</span>
+        <span class="tag-free">${item.year || "PYQ"}</span>
+      </div>
+      <div class="item-meta">${item.semester || ""} • ${item.subject || ""}</div>
+      <button class="action-btn">👁️ वेबसाइट में Question Paper देखें</button>
+    `;
+
+    card.querySelector("button").addEventListener("click", () => {
+      openInAppViewer(item.title, item.pdfUrl);
+    });
+
+    pyqListContainer.appendChild(card);
+  });
+}
+
+pyqSearchInput.addEventListener("input", renderPyq);
+pyqSemFilter.addEventListener("change", renderPyq);
+pyqSubjectFilter.addEventListener("change", renderPyq);
+
+// ==========================================
+// MOCK QUIZ (+1 / -1, ANSWER REVIEW & LEADERBOARD)
+// ==========================================
+const quizQuestionsContainer = document.getElementById("quizQuestionsContainer");
+const submitQuizBtn = document.getElementById("submitQuizBtn");
+const quizResultBox = document.getElementById("quizResultBox");
+let activeQuizList = [];
+let quizAnswers = {};
+
+async function fetchQuizzesFromDb() {
+  const list = [];
+  try {
+    const snap = await getDocs(collection(db, "quizzes"));
+    snap.forEach((d) => {
+      const raw = d.data();
+      const quizDate = raw.quizDate || timestampToDateString(raw.createdAt);
+      list.push({ id: d.id, ...raw, quizDate });
+    });
+  } catch (e) {}
+  return list;
+}
+
+async function renderQuiz() {
+  quizAnswers = {};
+  quizQuestionsContainer.innerHTML = "<p>Quiz लोड हो रहा है...</p>";
+
+  const allQ = await fetchQuizzesFromDb();
+  const attempted = new Set(currentProfile?.attemptedQuizIds || []);
+  activeQuizList = allQ.filter((q) => !attempted.has(q.id));
+
+  if (activeQuizList.length === 0) {
+    submitQuizBtn.style.display = "none";
+    quizQuestionsContainer.innerHTML = "<p>अभी कोई नया Quiz उपलब्ध नहीं है (या आपने सभी Quiz पूरे कर लिए हैं)।</p>";
+    return;
+  }
+
+  submitQuizBtn.style.display = "block";
+  quizQuestionsContainer.innerHTML = "";
+
+  activeQuizList.forEach((q, idx) => {
+    const box = document.createElement("div");
+    box.className = "item-card";
+    box.innerHTML = `<p><strong>${idx + 1}. ${q.question}</strong> <span class="badge">${q.quizDate}</span></p>`;
+    (q.options || []).forEach((opt, oIdx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn";
+      btn.textContent = opt;
+      btn.addEventListener("click", () => {
+        quizAnswers[q.id] = oIdx;
+        box.querySelectorAll(".option-btn").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+      });
+      box.appendChild(btn);
+    });
+    quizQuestionsContainer.appendChild(box);
+  });
+}
+
+submitQuizBtn.addEventListener("click", async () => {
+  if (!currentUser || activeQuizList.length === 0) return;
+
+  let pointDelta = 0;
+  let rightCount = 0;
+  let attemptedCount = 0;
+  const newlyAttemptedIds = [...(currentProfile?.attemptedQuizIds || [])];
+  const reviewItems = [];
+
+  activeQuizList.forEach((q, idx) => {
+    if (quizAnswers[q.id] !== undefined) {
+      attemptedCount++;
+      newlyAttemptedIds.push(q.id);
+      const chosenIdx = quizAnswers[q.id];
+      const correctIdx = Number(q.answerIndex);
+      const isCorrect = chosenIdx === correctIdx;
+
+      if (isCorrect) {
+        rightCount++;
+        pointDelta += 1;
+      } else {
+        pointDelta -= 1;
+      }
+
+      reviewItems.push({
+        qNo: idx + 1,
+        question: q.question,
+        chosenText: (q.options || [])[chosenIdx] ?? "-",
+        correctText: (q.options || [])[correctIdx] ?? "-",
+        isCorrect
+      });
+    }
+  });
+
+  if (attemptedCount === 0) {
+    showPopup("कृपया कम से कम एक प्रश्न का उत्तर चुनें।", "उत्तर चुनें");
+    return;
+  }
+
+  const newPoints = Number(currentProfile?.points || 0) + pointDelta;
+  const newTotalQ = Number(currentProfile?.totalQuestions || 0) + attemptedCount;
+  const newRightQ = Number(currentProfile?.correctQuestions || 0) + rightCount;
+
+  await setDoc(doc(db, "users", currentUser.uid), {
+    points: newPoints,
+    totalQuestions: newTotalQ,
+    correctQuestions: newRightQ,
+    attemptedQuizIds: newlyAttemptedIds
+  }, { merge: true });
+
+  currentProfile = {
+    ...currentProfile,
+    points: newPoints,
+    totalQuestions: newTotalQ,
+    correctQuestions: newRightQ,
+    attemptedQuizIds: newlyAttemptedIds
+  };
+
+  await syncProfileUI();
+
+  let reviewHtml = `
+    <div class="item-card">
+      <p><strong>Test Result:</strong> ${rightCount} / ${attemptedCount} सही | <strong>Score बदलाव:</strong> ${pointDelta >= 0 ? "+" + pointDelta : pointDelta} (कुल Score: ${newPoints})</p>
+    </div>
+  `;
+
+  reviewItems.forEach((r) => {
+    reviewHtml += `
+      <div class="item-card">
+        <div class="item-card-header">
+          <span class="item-title">${r.qNo}. ${r.question}</span>
+          <span class="${r.isCorrect ? "tag-right" : "tag-wrong"}">${r.isCorrect ? "✔ सही (+1)" : "✖ गलत (-1)"}</span>
+        </div>
+        <div class="item-meta">आपका उत्तर: <strong>${r.chosenText}</strong> • सही उत्तर: <strong>${r.correctText}</strong></div>
+      </div>
+    `;
+  });
+
+  quizResultBox.innerHTML = reviewHtml;
+  showPopup(`Test पूरा हुआ! ${rightCount}/${attemptedCount} सही। पूरा उत्तर विवरण नीचे देखें।`, "Test Result");
+  renderQuiz();
+});
+
+const leaderboardListContainer = document.getElementById("leaderboardListContainer");
+async function renderLeaderboard() {
+  leaderboardListContainer.innerHTML = "<p>Leaderboard लोड हो रहा है...</p>";
+  const users = [];
+  try {
+    const snap = await getDocs(collection(db, "users"));
+    snap.forEach((d) => {
+      const u = d.data();
+      const tot = Number(u.totalQuestions || 0);
+      const cor = Number(u.correctQuestions || 0);
+      const pts = Number(u.points || 0);
+      const pct = tot > 0 ? Math.round((cor / tot) * 100) : 0;
+      users.push({
+        name: u.name || "Student",
+        photo: getResolvedAvatar(u, u.googlePhoto || ""),
+        pct,
+        pts,
+        cor,
+        tot,
+        isPremium: hasActivePremium(u)
+      });
+    });
+  } catch (e) {}
+
+  users.sort((a, b) => (b.pct - a.pct) || (b.pts - a.pts));
+  const top10 = users.slice(0, 10);
+
+  if (top10.length === 0) {
+    leaderboardListContainer.innerHTML = "<p>अभी कोई डेटा नहीं है।</p>";
+    return;
+  }
+
+  leaderboardListContainer.innerHTML = "";
+  top10.forEach((st, idx) => {
+    const rank = idx + 1;
+    const row = document.createElement("div");
+    row.className = "leaderboard-row";
+    row.innerHTML = `
+      <div class="lb-left">
+        <strong>#${rank}</strong>
+        <img src="${st.photo}" class="lb-avatar" alt="User">
+        <div>
+          <div>${st.name} ${st.isPremium ? '<span class="tag-premium">⭐ Pro</span>' : ""}</div>
+          <small style="color:#64748b;">${st.cor}/${st.tot} सही • Score: ${st.pts}</small>
+        </div>
+      </div>
+      <div><strong>${st.pct}%</strong></div>
+    `;
+    leaderboardListContainer.appendChild(row);
+  });
+}
+
+// ==========================================
+// TELEGRAM SUPPORT (@Shivnan21) & ISSUE DESK
+// ==========================================
+document.getElementById("sendTelegramPremiumBtn").addEventListener("click", () => {
+  if (!currentUser) {
+    showPopup("पहले Login करें।", "Login आवश्यक");
+    return;
+  }
+  const msg = `नमस्ते @${TELEGRAM_ADMIN_USERNAME}, यह संदेश SKMU Student Hub वेबसाइट से आया है। मुझे ₹50 / 30 Days Premium Membership लेनी है। Name: ${currentProfile?.name || ""}, Email: ${currentProfile?.email || ""}, UID: ${currentUser.uid}`;
+  openTelegramWithAutoMessage(msg);
+});
+
+document.getElementById("floatingTgBtn").addEventListener("click", () => {
+  const userPart = currentUser
+    ? `Name: ${currentProfile?.name || ""}, UID: ${currentUser.uid}`
+    : "Guest User";
+  const msg = `नमस्ते @${TELEGRAM_ADMIN_USERNAME}, यह संदेश मेरी वेबसाइट (SKMU Student Hub) से आया है (${userPart})। मुझे सहायता चाहिए।`;
+  openTelegramWithAutoMessage(msg);
+});
+
+document.getElementById("submitIssueBtn").addEventListener("click", async () => {
+  if (!currentUser) {
+    showPopup("Issue भेजने से पहले Login करें।", "Login आवश्यक");
+    return;
+  }
+  const subject = (document.getElementById("issueSubjectInput").value || "").trim();
+  const desc = (document.getElementById("issueMessageInput").value || "").trim();
+
+  if (!subject || !desc) {
+    showPopup("कृपया Subject और पूरा Message लिखें।", "अधूरी जानकारी");
+    return;
+  }
+
+  await addDoc(collection(db, "issues"), {
+    uid: currentUser.uid,
+    name: currentProfile?.name || "Student",
+    email: currentProfile?.email || "",
+    subject,
+    message: desc,
+    status: "Open",
+    createdAt: serverTimestamp()
+  });
+
+  document.getElementById("issueSubjectInput").value = "";
+  document.getElementById("issueMessageInput").value = "";
+  showPopup("आपका Issue दर्ज कर लिया गया है। जल्द ही समाधान किया जाएगा।", "Issue Submitted");
+  renderMyIssues();
+});
+
+async function renderMyIssues() {
+  const box = document.getElementById("myIssuesBox");
+  if (!currentUser) return;
+  box.innerHTML = "";
+  try {
+    const snap = await getDocs(collection(db, "issues"));
+    const mine = [];
+    snap.forEach((d) => {
+      const it = d.data();
+      if (it.uid === currentUser.uid) mine.push(it);
+    });
+    if (mine.length === 0) return;
+    let html = "<h3>📩 आपके भेजे गए Issues</h3>";
+    mine.forEach((m) => {
+      html += `<div class="item-card"><div class="item-title">${m.subject} (${m.status})</div><p style="margin-top:4px;">${m.message}</p></div>`;
+    });
+    box.innerHTML = html;
+  } catch (e) {}
+}
+
+// ==========================================
+// ADMIN CONTROLS + DATE-WISE QUIZ MANAGER
+// ==========================================
+const quizPreviewQueueBox = document.getElementById("quizPreviewQueueBox");
+const uploadStagedQuizzesBtn = document.getElementById("uploadStagedQuizzesBtn");
+const adminDateQuizSummary = document.getElementById("adminDateQuizSummary");
+const adminDateQuizzesListBox = document.getElementById("adminDateQuizzesListBox");
+const adminEditQuizFormBox = document.getElementById("adminEditQuizFormBox");
+
+document.getElementById("addNoticeBtn").addEventListener("click", async () => {
+  if (!isAdmin()) return;
+  const title = (document.getElementById("adminNoticeTitle").value || "").trim();
+  const message = (document.getElementById("adminNoticeText").value || "").trim();
+  const linkUrl = (document.getElementById("adminNoticeLink").value || "").trim();
+
+  if (!title || !message) {
+    showPopup("कृपया Notice शीर्षक और संदेश लिखें।", "अधूरी जानकारी");
+    return;
+  }
+
+  const now = Date.now();
+  await addDoc(collection(db, "notices"), {
+    title,
+    message,
+    linkUrl,
+    createdAt: now,
+    expiresAt: now + SEVEN_DAYS_MS
+  });
+
+  await createNotification(
+    `नया Notice: ${title}`,
+    message,
+    "ALL"
+  );
+
+  document.getElementById("adminNoticeTitle").value = "";
+  document.getElementById("adminNoticeText").value = "";
+  document.getElementById("adminNoticeLink").value = "";
+  await refreshBellBadge();
+  showPopup("Notice Board पर अपडेट प्रकाशित हो गया है (7 दिन बाद अपने-आप हटेगा)।", "Notice Published");
+});
+
+function renderStagedQuizPreview() {
+  if (stagedQuizzes.length === 0) {
+    quizPreviewQueueBox.innerHTML = "";
+    uploadStagedQuizzesBtn.style.display = "none";
+    return;
+  }
+
+  uploadStagedQuizzesBtn.style.display = "block";
+  let html = `<h3>👁️ Quiz Preview (${stagedQuizzes.length} प्रश्न तैयार)</h3>`;
+  stagedQuizzes.forEach((q, idx) => {
+    html += `
+      <div class="item-card">
+        <div class="item-title">${idx + 1}. ${q.question} <span class="badge">${q.quizDate}</span></div>
+        <div class="item-meta">Options: ${q.options.join(" | ")} • सही: Option ${q.answerIndex + 1}</div>
+        <button type="button" class="action-btn danger-btn small-btn" data-stage-idx="${idx}">हटाएं</button>
+      </div>
+    `;
+  });
+  quizPreviewQueueBox.innerHTML = html;
+
+  quizPreviewQueueBox.querySelectorAll("[data-stage-idx]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.stageIdx);
+      stagedQuizzes.splice(idx, 1);
+      renderStagedQuizPreview();
+    });
+  });
+}
+
+document.getElementById("stageQuizPreviewBtn").addEventListener("click", () => {
+  if (!isAdmin()) {
+    showPopup("केवल Admin ही Quiz जोड़ सकता है।", "Access Denied");
+    return;
+  }
+  const quizDate = (adminQuizTargetDate.value || "").trim() || getTodayDateString();
+  const question = (document.getElementById("adminQuizQuestion").value || "").trim();
+  const o0 = (document.getElementById("adminQuizOpt0").value || "").trim();
+  const o1 = (document.getElementById("adminQuizOpt1").value || "").trim();
+  const o2 = (document.getElementById("adminQuizOpt2").value || "").trim();
+  const o3 = (document.getElementById("adminQuizOpt3").value || "").trim();
+  const answerIndex = Number(document.getElementById("adminQuizCorrect").value);
+
+  if (!question || !o0 || !o1 || !o2 || !o3) {
+    showPopup("कृपया प्रश्न और चारों Options भरें।", "अधूरी जानकारी");
+    return;
+  }
+
+  stagedQuizzes.push({
+    quizDate,
+    question,
+    options: [o0, o1, o2, o3],
+    answerIndex
+  });
+
+  document.getElementById("adminQuizQuestion").value = "";
+  document.getElementById("adminQuizOpt0").value = "";
+  document.getElementById("adminQuizOpt1").value = "";
+  document.getElementById("adminQuizOpt2").value = "";
+  document.getElementById("adminQuizOpt3").value = "";
+  renderStagedQuizPreview();
+  showPopup(`प्रश्न (${quizDate}) Preview में जुड़ गया है। और जोड़ें या Upload दबाएं।`, "Preview Updated");
+});
+
+uploadStagedQuizzesBtn.addEventListener("click", async () => {
+  if (!isAdmin() || stagedQuizzes.length === 0) return;
+  try {
+    uploadStagedQuizzesBtn.disabled = true;
+    for (const q of stagedQuizzes) {
+      await addDoc(collection(db, "quizzes"), {
+        ...q,
+        createdAt: serverTimestamp()
+      });
+    }
+    const count = stagedQuizzes.length;
+    stagedQuizzes = [];
+    renderStagedQuizPreview();
+    await createNotification("नया Mock Quiz उपलब्ध", `${count} नए Quiz प्रश्न जोड़े गए हैं।`, "ALL");
+    await refreshBellBadge();
+    await renderAdminDateQuizzes();
+    showPopup(`${count} Quiz Questions सफलतापूर्वक Live Upload हो गए!`, "Bulk Upload सफल");
+  } catch (e) {
+    showPopup("Upload Error: " + e.message, "Error");
+  } finally {
+    uploadStagedQuizzesBtn.disabled = false;
+  }
+});
+
+async function renderAdminDateQuizzes() {
+  if (!isAdmin()) return;
+  adminDateQuizzesListBox.innerHTML = "<p>Questions लोड हो रहे हैं...</p>";
+  const allQuizzes = await fetchQuizzesFromDb();
+
+  const dateCountMap = {};
+  allQuizzes.forEach((q) => {
+    const dt = q.quizDate || getTodayDateString();
+    dateCountMap[dt] = (dateCountMap[dt] || 0) + 1;
+  });
+
+  const selectedDate = (manageQuizDateInput.value || "").trim();
+  const filtered = manageQuizFilterMode === "ALL"
+    ? allQuizzes
+    : allQuizzes.filter((q) => (q.quizDate || "") === selectedDate);
+
+  const uniqueDatesCount = Object.keys(dateCountMap).length;
+  if (manageQuizFilterMode === "ALL") {
+    adminDateQuizSummary.innerHTML = `कुल Questions: <strong>${allQuizzes.length}</strong> (${uniqueDatesCount} अलग-अलग तारीखों में)`;
+  } else {
+    const dateBreakdown = Object.entries(dateCountMap)
+      .sort((a, b) => b[0].localeCompare(a[0]))
+      .map(([d, c]) => `${d}: ${c} Q`)
+      .join(" | ");
+    adminDateQuizSummary.innerHTML = `चयनित तारीख (<strong>${selectedDate || "-"}</strong>) में Questions: <strong>${filtered.length}</strong> • कुल Questions: <strong>${allQuizzes.length}</strong><br><small>Date-wise Summary: ${dateBreakdown || "कोई डेटा नहीं"}</small>`;
+  }
+
+  if (filtered.length === 0) {
+    adminDateQuizzesListBox.innerHTML = "<p>इस तारीख के लिए कोई Quiz Question नहीं मिला।</p>";
+    return;
+  }
+
+  adminDateQuizzesListBox.innerHTML = "";
+  filtered.forEach((q, idx) => {
+    const card = document.createElement("div");
+    card.className = "item-card";
+    const ansIdx = Number(q.answerIndex || 0);
+    card.innerHTML = `
+      <div class="item-card-header">
+        <span class="item-title">${idx + 1}. ${q.question}</span>
+        <span class="badge">${q.quizDate}</span>
+      </div>
+      <div class="item-meta">Options: ${(q.options || []).join(" | ")} • सही: Option ${ansIdx + 1} (${(q.options || [])[ansIdx] || ""})</div>
+      <div class="btn-row">
+        <button type="button" class="action-btn secondary-btn small-btn" data-edit-quiz="${q.id}">✏️ Edit / बदलें</button>
+        <button type="button" class="action-btn danger-btn small-btn" data-cancel-quiz="${q.id}">🗑️ Cancel / हटाएं</button>
+      </div>
+    `;
+
+    card.querySelector("[data-edit-quiz]").addEventListener("click", () => {
+      editingQuizId = q.id;
+      document.getElementById("editQuizDateInput").value = q.quizDate || getTodayDateString();
+      document.getElementById("editQuizQuestionInput").value = q.question || "";
+      document.getElementById("editQuizOpt0Input").value = (q.options || [])[0] || "";
+      document.getElementById("editQuizOpt1Input").value = (q.options || [])[1] || "";
+      document.getElementById("editQuizOpt2Input").value = (q.options || [])[2] || "";
+      document.getElementById("editQuizOpt3Input").value = (q.options || [])[3] || "";
+      document.getElementById("editQuizCorrectSelect").value = String(ansIdx);
+      adminEditQuizFormBox.style.display = "block";
+      adminEditQuizFormBox.scrollIntoView({ behavior: "smooth" });
+    });
+
+    card.querySelector("[data-cancel-quiz]").addEventListener("click", async () => {
+      await deleteDoc(doc(db, "quizzes", q.id));
+      if (editingQuizId === q.id) {
+        editingQuizId = null;
+        adminEditQuizFormBox.style.display = "none";
+      }
+      showPopup("Quiz Question cancel/delete कर दिया गया है।", "Question Cancelled");
+      renderAdminDateQuizzes();
+    });
+
+    adminDateQuizzesListBox.appendChild(card);
+  });
+}
+
+document.getElementById("loadDateQuizzesBtn").addEventListener("click", () => {
+  manageQuizFilterMode = "DATE";
+  renderAdminDateQuizzes();
+});
+
+document.getElementById("loadAllQuizzesBtn").addEventListener("click", () => {
+  manageQuizFilterMode = "ALL";
+  renderAdminDateQuizzes();
+});
+
+document.getElementById("cancelEditQuizBtn").addEventListener("click", () => {
+  editingQuizId = null;
+  adminEditQuizFormBox.style.display = "none";
+});
+
+document.getElementById("saveEditedQuizBtn").addEventListener("click", async () => {
+  if (!isAdmin() || !editingQuizId) return;
+  const quizDate = (document.getElementById("editQuizDateInput").value || "").trim() || getTodayDateString();
+  const question = (document.getElementById("editQuizQuestionInput").value || "").trim();
+  const o0 = (document.getElementById("editQuizOpt0Input").value || "").trim();
+  const o1 = (document.getElementById("editQuizOpt1Input").value || "").trim();
+  const o2 = (document.getElementById("editQuizOpt2Input").value || "").trim();
+  const o3 = (document.getElementById("editQuizOpt3Input").value || "").trim();
+  const answerIndex = Number(document.getElementById("editQuizCorrectSelect").value);
+
+  if (!question || !o0 || !o1 || !o2 || !o3) {
+    showPopup("कृपया प्रश्न और चारों Options भरें।", "अधूरी जानकारी");
+    return;
+  }
+
+  await setDoc(doc(db, "quizzes", editingQuizId), {
+    quizDate,
+    question,
+    options: [o0, o1, o2, o3],
+    answerIndex
+  }, { merge: true });
+
+  editingQuizId = null;
+  adminEditQuizFormBox.style.display = "none";
+  manageQuizFilterMode = "DATE";
+  manageQuizDateInput.value = quizDate;
+  showPopup("Quiz Question सफलतापूर्वक अपडेट हो गया है।", "Updated");
+  renderAdminDateQuizzes();
+});
+
+document.getElementById("addNoteBtn").addEventListener("click", async () => {
+  if (!isAdmin()) return;
+  const title = (document.getElementById("adminNoteTitle").value || "").trim();
+  const course = document.getElementById("adminNoteCourse").value;
+  const semester = document.getElementById("adminNoteSem").value;
+  const subject = document.getElementById("adminNoteSub").value;
+  const file = document.getElementById("adminNotePdfFile").files?.[0];
+  let pdfUrl = (document.getElementById("adminNotePdfUrl").value || "").trim();
+  const isPremium = document.getElementById("adminNotePremium").checked;
+
+  if (!title) {
+    showPopup("Note का नाम लिखें।", "अधूरी जानकारी");
+    return;
+  }
+  if (file) {
+    if (file.size > 650000) {
+      showPopup("Direct PDF 650KB से छोटी रखें या Google Drive लिंक दें।", "फ़ाइल बड़ी है");
+      return;
+    }
+    pdfUrl = await fileToDataUrl(file);
+  }
+
+  await addDoc(collection(db, "notes"), {
+    title, course, semester, subject, pdfUrl, isPremium, createdAt: serverTimestamp()
+  });
+
+  await createNotification(
+    `नया Note जोड़ा गया: ${title}`,
+    `${course} • ${semester} • ${subject} (${isPremium ? "Premium Note" : "Free Note"})`,
+    "ALL"
+  );
+
+  document.getElementById("adminNoteTitle").value = "";
+  document.getElementById("adminNotePdfFile").value = "";
+  document.getElementById("adminNotePdfUrl").value = "";
+  document.getElementById("adminNotePremium").checked = false;
+  await refreshBellBadge();
+  showPopup("नया Note सेव हो गया है और Notification भेज दी गई है।", "सफल");
+  renderAdminManageItems();
+});
+
+document.getElementById("addPyqBtn").addEventListener("click", async () => {
+  if (!isAdmin()) return;
+  const title = (document.getElementById("adminPyqTitle").value || "").trim();
+  const year = (document.getElementById("adminPyqYear").value || "").trim() || "2025";
+  const semester = document.getElementById("adminPyqSem").value;
+  const subject = document.getElementById("adminPyqSub").value;
+  const file = document.getElementById("adminPyqPdfFile").files?.[0];
+  let pdfUrl = (document.getElementById("adminPyqPdfUrl").value || "").trim();
+
+  if (!title) {
+    showPopup("PYQ का नाम लिखें।", "अधूरी जानकारी");
+    return;
+  }
+  if (file) {
+    if (file.size > 650000) {
+      showPopup("Direct PDF 650KB से छोटी रखें या Google Drive लिंक दें।", "फ़ाइल बड़ी है");
+      return;
+    }
+    pdfUrl = await fileToDataUrl(file);
+  }
+
+  await addDoc(collection(db, "pyq"), {
+    title, year, semester, subject, pdfUrl, createdAt: serverTimestamp()
+  });
+
+  await createNotification(
+    `नया PYQ जोड़ा गया: ${title}`,
+    `${semester} • ${subject} • Year ${year}`,
+    "ALL"
+  );
+
+  document.getElementById("adminPyqTitle").value = "";
+  document.getElementById("adminPyqYear").value = "";
+  document.getElementById("adminPyqPdfFile").value = "";
+  document.getElementById("adminPyqPdfUrl").value = "";
+  await refreshBellBadge();
+  showPopup("नया PYQ सेव हो गया है।", "सफल");
+  renderAdminManageItems();
+});
+
+document.getElementById("updateStudentAccountBtn").addEventListener("click", async () => {
+  if (!isAdmin()) return;
+  const uid = (document.getElementById("adminTargetUid").value || "").trim();
+  const premChoice = document.getElementById("adminPremiumChoice").value;
+
+  if (!uid) {
+    showPopup("कृपया Student की UID लिखें।", "UID आवश्यक");
+    return;
+  }
+
+  const targetRef = doc(db, "users", uid);
+  const updateObj = { updatedAt: serverTimestamp() };
+
+  if (premChoice === "activate30") {
+    updateObj.isPremium = true;
+    updateObj.premiumExpiresAt = Date.now() + (30 * 24 * 60 * 60 * 1000);
+  } else if (premChoice === "deactivate") {
+    updateObj.isPremium = false;
+    updateObj.premiumExpiresAt = 0;
+  }
+
+  await setDoc(targetRef, updateObj, { merge: true });
+
+  await createNotification(
+    premChoice === "activate30" ? "⭐ Premium Membership सक्रिय" : "Premium स्टेटस अपडेट",
+    premChoice === "activate30"
+      ? "आपकी 30 दिनों की Premium Membership शुरू हो गई है।"
+      : "आपका Premium स्टेटस Free में बदल दिया गया है।",
+    uid
+  );
+
+  if (currentUser && currentUser.uid === uid) {
+    currentProfile = { ...currentProfile, ...updateObj };
+    await syncProfileUI();
+  }
+
+  showPopup("Student Premium स्टेटस अपडेट और Notify कर दिया गया।", "अपडेट सफल");
+});
+
+async function setStudentChatBlock(blockState) {
+  if (!isAdmin()) return;
+  const uid = (document.getElementById("adminModUid").value || "").trim();
+  if (!uid) {
+    showPopup("कृपया Student की UID लिखें।", "UID आवश्यक");
+    return;
+  }
+  await setDoc(doc(db, "users", uid), { isChatBlocked: blockState }, { merge: true });
+  await createNotification(
+    blockState ? "⛔ Chat Access Block" : "✅ Chat Access Unblock",
+    blockState
+      ? "नियम उल्लंघन के कारण आपको Public Chat से Block किया गया है।"
+      : "आपका Public Chat एक्सेस फिर से बहाल कर दिया गया है।",
+    uid
+  );
+  showPopup(blockState ? "Student Chat से Block कर दिया गया।" : "Student Chat से Unblock कर दिया गया।", "Moderation");
+  renderAdminSuspiciousLogs();
+}
+
+document.getElementById("blockStudentChatBtn").addEventListener("click", () => setStudentChatBlock(true));
+document.getElementById("unblockStudentChatBtn").addEventListener("click", () => setStudentChatBlock(false));
+
+async function renderAdminSuspiciousLogs() {
+  const box = document.getElementById("adminSuspiciousLogsBox");
+  box.innerHTML = "<p>Suspicious logs लोड हो रहे हैं...</p>";
+  try {
+    const snap = await getDocs(collection(db, "suspicious_logs"));
+    const logs = [];
+    snap.forEach((d) => logs.push({ id: d.id, ...d.data() }));
+    logs.sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+
+    if (logs.length === 0) {
+      box.innerHTML = "<p>अभी कोई संदिग्ध गतिविधि दर्ज नहीं है।</p>";
+      return;
+    }
+
+    let html = "";
+    logs.slice(0, 20).forEach((l) => {
+      html += `
+        <div class="item-card">
+          <div class="item-card-header">
+            <span class="item-title">${l.name || "Student"} (${l.suspiciousCount || 1}x)</span>
+            <span class="tag-wrong">Suspicious</span>
+          </div>
+          <div class="item-meta">UID: ${l.uid || "-"} • कारण: ${l.reason || "-"}</div>
+          <p style="font-size:12px;">Message: ${l.sample || ""}</p>
+          <button type="button" class="action-btn small-btn" data-fill-uid="${l.uid || ""}">UID भरें</button>
+        </div>
+      `;
+    });
+    box.innerHTML = html;
+
+    box.querySelectorAll("[data-fill-uid]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("adminModUid").value = btn.dataset.fillUid;
+      });
+    });
+  } catch (e) {
+    box.innerHTML = "<p>Logs लोड नहीं हो पाए।</p>";
+  }
+}
+
+async function renderAdminManageItems() {
+  const box = document.getElementById("adminManageItemsBox");
+  box.innerHTML = "<p>Items लोड हो रहे हैं...</p>";
+  const notes = await fetchNotesFromDb();
+  const pyqs = await fetchPyqFromDb();
+
+  let html = "";
+  notes.forEach((n) => {
+    html += `
+      <div class="item-card">
+        <div class="item-title">[Note] ${n.title} ${n.isPremium ? "⭐" : ""}</div>
+        <div class="item-meta">${n.course || ""} • ${n.semester || ""} • ${n.subject || ""}</div>
+        <button class="action-btn danger-btn" data-del-col="notes" data-del-id="${n.id}">🗑️ Delete Note</button>
+      </div>
+    `;
+  });
+  pyqs.forEach((p) => {
+    html += `
+      <div class="item-card">
+        <div class="item-title">[PYQ] ${p.title}</div>
+        <div class="item-meta">${p.semester || ""} • ${p.subject || ""} • ${p.year || ""}</div>
+        <button class="action-btn danger-btn" data-del-col="pyq" data-del-id="${p.id}">🗑️ Delete PYQ</button>
+      </div>
+    `;
+  });
+
+  box.innerHTML = html || "<p>कोई Note या PYQ नहीं है।</p>";
+
+  box.querySelectorAll("[data-del-id]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      await deleteDoc(doc(db, btn.dataset.delCol, btn.dataset.delId));
+      showPopup("Item सफलतापूर्वक हटा दिया गया।", "Deleted");
+      renderAdminManageItems();
+    });
+  });
+}
+
+async function renderAdminIssues() {
+  const box = document.getElementById("adminIssuesBox");
+  box.innerHTML = "<p>Issues लोड हो रहे हैं...</p>";
+  try {
+    const snap = await getDocs(collection(db, "issues"));
+    let html = "";
+    snap.forEach((d) => {
+      const it = d.data();
+      html += `
+        <div class="item-card">
+          <div class="item-title">${it.subject} (${it.status || "Open"})</div>
+          <div class="item-meta">${it.name || "Student"} • ${it.email || ""}</div>
+          <p>${it.message}</p>
+          <button class="action-btn secondary-btn small-btn" data-resolve-issue="${d.id}">Resolve & Remove</button>
+        </div>
+      `;
+    });
+    box.innerHTML = html || "<p>कोई Issue नहीं है।</p>";
+    box.querySelectorAll("[data-resolve-issue]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        await deleteDoc(doc(db, "issues", btn.dataset.resolveIssue));
+        showPopup("Issue हल कर दिया गया और Admin Panel से हटा दिया गया।", "Resolved & Removed");
+        renderAdminIssues();
+      });
+    });
+  } catch (e) {
+    box.innerHTML = "<p>Issues लोड नहीं हो पाए।</p>";
+  }
+}
+
+// ==========================================
+// GLOBAL BUTTON LISTENERS
+// ==========================================
+document.querySelectorAll(".nav-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const target = btn.dataset.target;
+    const isProt = btn.dataset.protected === "true";
+    const isAdm = btn.dataset.admin === "true";
+
+    if ((isProt || isAdm) && !currentUser) {
+      showPopup("पहले Google Account से Login करें।", "Login आवश्यक");
+      loginBtn.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    if (isAdm && !isAdmin()) {
+      showPopup("यह सेक्शन केवल Admin के लिए है।", "Access Denied");
+      return;
+    }
+    openSection(target);
+  });
+});
+
+document.querySelectorAll(".feature").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    if (!currentUser) {
+      showPopup("पहले Google Account से Login करें।", "Login आवश्यक");
+      loginBtn.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    openSection(btn.dataset.target);
+  });
+});
+
+document.getElementById("premiumBtn").addEventListener("click", () => {
+  if (!currentUser) {
+    showPopup("पहले Login करें।", "Login आवश्यक");
+    return;
+  }
+  openSection("premiumView");
+});
+
+document.querySelectorAll(".back-btn").forEach((btn) => {
+  btn.addEventListener("click", () => openSection(btn.dataset.target));
+});
+</script>
+
+</body>
+</html>
